@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 640">
+  <defs>
+    <clipPath id="arch"><rect x="32" y="16" width="456" height="604" rx="228"/></clipPath>
+    <linearGradient id="sky" x2=".4" y2="1">
+      <stop stop-color="#edc1a5"/><stop offset="1" stop-color="#fbe6cf"/>
+    </linearGradient>
+    <linearGradient id="dress" x2=".9" y2=".4">
+      <stop stop-color="#903f30"/><stop offset="1" stop-color="#da8059"/>
+    </linearGradient>
+    <filter id="paper"><feTurbulence baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+    <path id="star" d="M0-17Q1-1 12 0Q1 1 0 17Q-1 1-12 0Q-1-1 0-17"/>
+    <path id="leaf" d="M0 0Q-34-16-26-62Q4-41 0 0"/>
+  </defs>
+  <rect x="20" y="5" width="480" height="626" rx="240" stroke="#c99c75" fill="none"/>
+  <g clip-path="url(#arch)">
+    <rect width="520" height="640" fill="url(#sky)"/>
+    <path fill="#fff2ce" d="M345 68a155 155 0 1 0 94 229A145 145 0 0 1 345 68"/>
+    <g fill="#fff9e7">
+      <use href="#star" x="369" y="166"/><use href="#star" x="107" y="251"/>
+      <use href="#star" transform="translate(422 214) scale(.62)"/>
+      <circle cx="330" cy="126" r="3"/><circle cx="400" cy="140" r="2"/><circle cx="86" cy="300" r="3"/>
+    </g>
+    <!-- Anne -->
+    <path fill="#492b26" d="M178 197C132 119 233 84 253 161C333 153 367 244 312 286L225 390 76 448C57 315 179 298 178 197"/>
+    <path fill="#e39670" d="M215 227Q273 247 309 209Q327 233 309 267L310 284Q309 288 299 286C278 321 259 316 239 295L217 345 158 310Q222 293 215 227"/>
+    <path fill="#492b26" d="M187 299Q186 255 197 209L299 183Q302 247 225 256Q222 292 187 299"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#925841" d="M162 179Q158 135 202 134M103 354C217 287 150 179 247 172M127 350C224 284 176 228 233 210"/>
+      <path stroke="#512e28" stroke-width="2.5" d="M283 255q4 10 15 9"/>
+      <circle stroke="#fff1bc" stroke-width="4" cx="226" cy="268" r="10"/>
+    </g>
+    <path fill="url(#dress)" d="M21 614Q24 342 164 302Q232 308 301 464L387 640Z"/>
+    <!-- Bebek -->
+    <path fill="#f2ae86" d="M283 383Q255 353 286 335Q284 325 296 326C323 288 387 330 347 390Z"/>
+    <path fill="#63382b" d="M294 328C307 298 370 310 361 360L339 371Q334 333 294 328"/>
+    <path fill="none" stroke="#63382b" stroke-width="2.5" stroke-linecap="round" d="M298 341q8 6 13-3"/>
+    <path fill="#fff3dc" d="M179 536Q185 397 270 365Q314 391 357 348C424 483 313 558 229 585Z"/>
+    <path fill="#efcfac" d="M230 403Q291 393 354 443Q297 378 254 374ZM360 370Q356 463 246 501Q376 485 360 370"/>
+    <path fill="#e39670" d="M285 480Q334 461 360 424Q370 408 368 399Q376 395 379 411Q399 365 403 391Q402 465 313 511Z"/>
+    <path fill="url(#dress)" d="M90 435Q161 582 296 469L333 521Q170 673 83 555Z"/>
+    <path fill="none" stroke="#f5ae83" stroke-width="2" d="M96 441Q166 555 295 467M285 476L316 532M133 433Q173 489 223 479"/>
+    <g fill="#707553" transform="translate(377 555) rotate(17)">
+      <path fill="none" stroke="#707553" stroke-width="3" d="M0 38Q53-104 10-231"/>
+      <use href="#leaf" x="14" y="-54"/><use href="#leaf" x="24" y="-117"/>
+      <use href="#leaf" x="20" y="-178"/>
+      <use href="#leaf" transform="translate(23 -88) scale(-1 1)"/>
+      <use href="#leaf" transform="translate(24 -151) scale(-1 1)"/>
+    </g>
+    <rect width="520" height="640" filter="url(#paper)" opacity=".19" style="mix-blend-mode:multiply"/>
+  </g>
+  <use href="#star" transform="translate(456 117) scale(1.6)" fill="#b56a42"/>
+  <use href="#star" x="46" y="506" fill="#b56a42"/>
+</svg>

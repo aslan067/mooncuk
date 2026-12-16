@@ -7,396 +7,127 @@
   <title>mooncuk.com — Çok Yakında Yayında!</title>
   <meta name="description" content="Hem senin tarzına hem miniklerin dünyasına 'cuk' diye oturacak yepyeni bir deneyim çok yakında mooncuk.com'da!" />
 
-  <!-- Google Fonts: Zarif Serif Başlıklar & Modern Sans-Serif Metin -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-
   <style>
-    :root {
-      --bg-cream: #FAF6F0;
-      --card-bg: #FFFDF9;
-      --terracotta: #C86D51;
-      --terracotta-dark: #A9543A;
-      --terracotta-soft: rgba(200, 109, 81, 0.12);
-      --text-main: #2F2521;
-      --text-muted: #76665E;
-      --border-soft: rgba(200, 109, 81, 0.22);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      min-height: 100vh;
-      background-color: var(--bg-cream);
-      background-image:
-        radial-gradient(circle at 15% 20%, rgba(200, 109, 81, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(200, 109, 81, 0.1) 0%, transparent 50%);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: auto;
+      max-width: 1540px;
+      padding: 0 7%;
+      background: #fcf8f1;
+      color: #39251f;
+      font: 16px/1.6 Arial, sans-serif;
+    }
+    header, a, form, .brand, .label, button {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
-      overflow-x: hidden;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 620px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 28px;
-      padding: 48px 36px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(47, 37, 33, 0.06);
-      position: relative;
-      animation: fadeUp 0.8s ease-out;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Gizemli Operasyon Rozeti */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--terracotta-soft);
-      color: var(--terracotta-dark);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 8px 16px;
-      border-radius: 999px;
-      margin-bottom: 28px;
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      background-color: var(--terracotta);
-      border-radius: 50%;
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.45; }
-    }
-
-    /* Hilal Ay & Marka Logosu */
-    .logo-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .moon-icon {
-      width: 68px;
-      height: 68px;
-      margin-bottom: 8px;
-      animation: float 4s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(3deg); }
-    }
-
-    .brand-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 46px;
-      font-weight: 700;
-      color: var(--terracotta);
-      letter-spacing: -0.02em;
-      line-height: 1;
-    }
-
-    .brand-domain {
-      font-size: 13px;
-      color: var(--text-muted);
-      letter-spacing: 0.14em;
-      margin-top: 4px;
-    }
-
-    /* Ana Başlık ve Esprili Alt Metin */
-    h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(28px, 5vw, 38px);
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--text-main);
-      margin: 22px 0 14px;
-    }
-
-    h1 span {
-      color: var(--terracotta);
-      font-style: italic;
-    }
-
-    .subtitle {
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--text-muted);
-      max-width: 470px;
-      margin: 0 auto 30px;
-    }
-
-    /* Geri Sayım Kutuları */
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      max-width: 420px;
-      margin: 0 auto 32px;
-    }
-
-    .time-box {
-      background: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 14px 8px;
-    }
-
-    .time-value {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--terracotta);
-      line-height: 1.1;
-    }
-
-    .time-label {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-top: 4px;
-      display: block;
-    }
-
-    /* Bildirim Formu */
-    .notify-form {
-      display: flex;
       gap: 10px;
-      max-width: 440px;
-      margin: 0 auto 14px;
     }
-
-    .notify-form input {
-      flex: 1;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-cream);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+    header {
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid #e6dbce;
     }
-
-    .notify-form input:focus {
-      border-color: var(--terracotta);
-      box-shadow: 0 0 0 3px var(--terracotta-soft);
+    .brand { font: bold 36px Georgia, serif; letter-spacing: -.065em; }
+    a { color: inherit; font-size: 14px; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    main {
+      display: grid;
+      grid-template-columns: 1.17fr 1fr;
+      gap: 5%;
+      align-items: center;
+      min-height: calc(100svh - 90px);
+      padding: 44px 0;
     }
-
-    .notify-form button {
-      padding: 14px 22px;
-      border-radius: 14px;
+    .art { width: 100%; max-height: 78svh; }
+    .label { color: #96442d; font: bold 12px Arial, sans-serif; letter-spacing: .22em; }
+    .label::before { content: ""; width: 42px; height: 1px; background: currentColor; }
+    h1 {
+      font: 400 clamp(46px, 5.6vw, 88px)/1.04 Georgia, serif;
+      letter-spacing: -.055em;
+      margin: .42em 0 .32em;
+    }
+    em { color: #ac5035; }
+    p { max-width: 440px; color: #705d52; font-size: 18px; margin: 0 0 36px; }
+    label { display: block; font-size: 15px; margin-bottom: 12px; }
+    form {
+      background: #fffdf9;
+      border: 1px solid #d8c8bb;
+      border-radius: 40px;
+      padding: 6px;
+      max-width: 498px;
+    }
+    input { background: transparent; border: none; padding: 10px 0 10px 14px; min-width: 0; flex: 1; font-size: 16px; }
+    button {
       border: none;
-      background: var(--terracotta);
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
+      border-radius: 32px;
+      color: white;
+      background: #97472f;
+      padding: 16px 21px;
+      font: bold 14px Arial, sans-serif;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s, transform 0.15s;
+      justify-content: center;
     }
-
-    .notify-form button:hover {
-      background: var(--terracotta-dark);
-      transform: translateY(-1px);
+    button:hover { background: #753824; }
+    button:disabled { opacity: .65; cursor: wait; }
+    :focus-visible { outline: 2px solid #784430; outline-offset: 2px; }
+    #formFeedback { font-size: 14px; margin-top: 10px; }
+    @media (max-width: 800px) {
+      header { padding: 16px 0; }
+      .brand { font-size: 28px; gap: 5px; }
+      a { font-size: 13px; gap: 5px; }
+      main { display: flex; flex-direction: column; text-align: center; gap: 24px; padding: 24px 0; min-height: auto; }
+      .art { order: -1; width: min(49vw, 226px); }
+      .label { justify-content: center; font-size: 10px; }
+      .label::after { content: ""; width: 42px; height: 1px; background: currentColor; }
+      h1 { font-size: clamp(35px, 10vw, 58px); }
+      p { font-size: 16px; margin: 0 auto 22px; }
+      form { margin: auto; }
+      button { padding: 15px 13px; font-size: 13px; }
+      input { padding-left: 8px; }
     }
-
-    .form-feedback {
-      font-size: 13px;
-      color: var(--terracotta-dark);
-      min-height: 20px;
-      margin-bottom: 24px;
-      font-weight: 500;
-    }
-
-    /* Alt Kısım & Instagram */
-    .footer {
-      border-top: 1px solid var(--border-soft);
-      padding-top: 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .ig-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--text-main);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-      transition: all 0.2s ease;
-    }
-
-    .ig-link:hover {
-      border-color: var(--terracotta);
-      color: var(--terracotta);
-      transform: translateY(-1px);
-    }
-
-    .categories {
-      font-size: 12px;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        padding: 36px 22px;
-        border-radius: 22px;
-      }
-
-      .notify-form {
-        flex-direction: column;
-      }
-
-      .countdown {
-        gap: 8px;
-      }
-
-      .time-value {
-        font-size: 24px;
-      }
+    @media (max-width: 460px) {
+      form { flex-direction: column; border: none; padding: 0; background: transparent; }
+      input, button { width: 100%; }
+      input { border: 1px solid #d8c8bb; border-radius: 32px; background: #fffdf9; padding: 14px 20px; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="badge">
-      <span class="badge-dot"></span>
-      <span>Gizli Operasyon Hazırlıkta</span>
-    </div>
-
-    <div class="logo-wrapper">
-      <!-- Minimalist Hilal Ay & Bebek İllüstrasyonu -->
-      <svg class="moon-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M46.5 12C31.3 14.2 19.6 27.3 19.6 43.1C19.6 60.5 33.7 74.6 51.1 74.6C58.7 74.6 65.7 71.9 71.1 67.4C67.4 68.5 63.4 69.1 59.3 69.1C39.9 69.1 24.2 53.4 24.2 34C24.2 25.4 27.3 17.5 32.4 11.4C37.3 11.1 42 11.3 46.5 12Z" fill="#C86D51" fill-opacity="0.16" stroke="#C86D51" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="44" cy="43" r="6" fill="#FAF6F0" stroke="#C86D51" stroke-width="2.2"/>
-        <path d="M49 48C54 48 59 44.5 61 39.5C55.5 41 51 43.5 49 48Z" fill="#FAF6F0" stroke="#C86D51" stroke-width="2.2" stroke-linejoin="round"/>
+  <header>
+    <div class="brand">
+      <svg width="33" height="34" viewBox="0 0 34 34" fill="#ac5035" aria-hidden="true">
+        <path d="M19 2A15 15 0 1 0 32 22A14 14 0 0 1 19 2M26 3Q26 10 32 11Q26 12 26 19Q25 12 20 11Q25 10 26 3"/>
       </svg>
-      <div class="brand-name">mooncuk</div>
-      <div class="brand-domain">MOONCUK.COM</div>
+      mooncuk
     </div>
-
-    <h1>Tarzına <span>“cuk”</span> diye oturmaya geliyoruz.</h1>
-
-    <p class="subtitle">
-      "Giyinecek hiçbir şeyim yok" krizlerine ve minikler için birbirinin aynısı kıyafetlere veda ediyoruz. 
-      Kadın modası ve anne-bebek dünyasının en şık buluşması için geri sayım başladı.
-    </p>
-
-    <!-- Geri Sayım -->
-    <div class="countdown" id="countdown">
-      <div class="time-box">
-        <span class="time-value" id="days">07</span>
-        <span class="time-label">Gün</span>
-      </div>
-      <div class="time-box">
-        <span class="time-value" id="hours">14</span>
-        <span class="time-label">Saat</span>
-      </div>
-      <div class="time-box">
-        <span class="time-value" id="minutes">30</span>
-        <span class="time-label">Dakika</span>
-      </div>
-      <div class="time-box">
-        <span class="time-value" id="seconds">00</span>
-        <span class="time-label">Saniye</span>
-      </div>
-    </div>
-
-    <!-- Açılış Sürprizi Formu -->
-    <form class="notify-form" id="notifyForm">
-      <input type="email" id="emailInput" name="email" autocomplete="email" placeholder="E-posta adresini bırak, ilk sen haberdar ol..." required />
-      <button type="submit">Beni Haberdar Et</button>
-    </form>
-    <div class="form-feedback" id="formFeedback"></div>
-
-    <footer class="footer">
-      <a href="https://instagram.com/mooncuk" target="_blank" rel="noopener noreferrer" class="ig-link">
+    <a href="https://instagram.com/mooncuk" target="_blank" rel="noopener noreferrer" class="ig-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
         </svg>
-        <span>@mooncuk • Açılış Sürprizlerini Kaçırma</span>
-      </a>
-      <div class="categories">Kadın Moda &bull; Anne &amp; Bebek &bull; Özel Koleksiyonlar</div>
-    </footer>
+        <span>@mooncuk</span>
+    </a>
+  </header>
+  <main>
+    <section>
+      <div class="label">ÇOK YAKINDA</div>
+      <h1>Tarzına <em>“cuk”</em> diye<br>oturmaya<br>geliyoruz.</h1>
+      <p>Senin ve miniğinin gardırobu için özenle seçtiğimiz parçalar yakında burada.</p>
+      <label for="emailInput">Açılış sürprizinden ilk sen haberdar ol.</label>
+      <form id="notifyForm">
+        <input type="email" id="emailInput" name="email" autocomplete="email" placeholder="E-posta adresin" required>
+        <button type="submit">Beni haberdar et
+          <svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M1 8H18M11 1L18 8L11 15"/>
+          </svg>
+        </button>
+      </form>
+      <div id="formFeedback" role="status"></div>
+    </section>
+    <img class="art" src="moon.svg" alt="" width="520" style="height:auto">
   </main>
-
   <script>
-    // Açılış tarihini buradan güncelleyebilirsiniz (Örn: 7 gün sonrası)
-    const launchDate = new Date();
-    launchDate.setDate(launchDate.getDate() + 7);
-    launchDate.setHours(20, 0, 0, 0);
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = launchDate.getTime() - now;
-
-      if (distance <= 0) {
-        document.getElementById('countdown').innerHTML =
-          '<div style="grid-column: 1 / -1; font-weight: 600; color: var(--terracotta);">Açılış kapıları aralanıyor! Sayfayı yenileyin ✨</div>';
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById('days').textContent = String(days).padStart(2, '0');
-      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
     // Formspree üzerinden e-posta kaydı
     document.getElementById('notifyForm').addEventListener('submit', async function (e) {
       e.preventDefault();
